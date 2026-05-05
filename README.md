@@ -1,73 +1,90 @@
-# React + TypeScript + Vite
+# Kairo Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend do projeto Kairo, desenvolvido em React + Vite + TypeScript com Styled Components.
 
-Currently, two official plugins are available:
+## Requisitos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Antes de começar, você precisa ter instalado:
 
-## React Compiler
+- **Node.js** >= 20
+- **pnpm** (gerenciador de pacotes)
+- **Git**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Instalar pnpm (se ainda não tiver)
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install -g pnpm
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Clonar o projeto
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone <URL_DO_REPO>
+cd kairo-frontend
 ```
+
+---
+
+## Instalar dependências
+
+```bash
+pnpm install
+```
+
+Se o pnpm pedir para aprovar builds:
+
+```bash
+pnpm approve-builds
+```
+
+---
+
+## Configuração do ambiente
+
+Crie um arquivo `.env.local` na raiz do projeto:
+
+```env
+VITE_API_URL=http://localhost:3333
+```
+
+---
+
+## Rodar em desenvolvimento
+
+```bash
+pnpm dev
+```
+
+Acessa em `http://localhost:5173`
+
+---
+
+## Scripts disponíveis
+
+- `pnpm dev` – sobe o servidor de desenvolvimento
+- `pnpm build` – gera o build de produção
+- `pnpm preview` – visualiza o build localmente
+- `pnpm test` – roda os testes com Vitest
+- `pnpm test:ui` – abre a UI do Vitest
+- `pnpm storybook` – sobe o Storybook na porta 6006
+- `pnpm build-storybook` – gera o build do Storybook
+
+---
+
+## Problemas comuns
+
+### 1. Porta 5173 em uso
+
+```bash
+pnpm dev --port 3000
+```
+
+### 2. Erro de CORS com o backend
+
+Verifica se o backend está rodando na porta 3333 e se o `.env.local` está correto.
+
+---
+
+Se der qualquer erro na instalação, tira um print do terminal e manda no grupo.
